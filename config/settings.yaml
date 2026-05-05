@@ -1,0 +1,26 @@
+video:
+  input_path: "data/input_videos/sample_traffic.mp4"
+  output_path: "data/output_videos/output.mp4"
+
+model:
+  yolo_weights: "yolov8n.pt"
+  confidence_threshold: 0.5
+  # COCO IDs: 2=car, 3=motorcycle, 5=bus, 7=truck
+  target_classes: [2, 3, 5, 7] 
+
+geometry:
+  # The 24 points outlining the drivable road area
+  roi_polygon: [[750, 786], [791, 641], [831, 503], [861, 399], [879, 327], [893, 274], [673, 265], [621, 290], [568, 312], [363, 403], [233, 458], [130, 499], [5, 551], [1088, 790], [1036, 590], [998, 431], [978, 361], [964, 313], [955, 272], [1127, 262], [1220, 305], [1333, 360], [1414, 405], [1513, 455]]
+  
+  # The 4 points of your calibration rectangle (Bottom-Right, Bottom-Left, Top-Left, Top-Right)
+  src_points: [[723, 685], [456, 682], [631, 486], [799, 487]]
+  
+  # Mapping the camera view to a perfect top-down 2D grid
+  # Assuming the rectangle is ~4 meters wide and ~10 meters long, with 20 pixels = 1 meter
+  dst_points: [[80, 200], [0, 200], [0, 0], [80, 0]]
+  
+  pixels_per_meter: 20.0
+
+logic:
+  speed_limit_kmh: 60.0
+  moving_average_frames: 5
